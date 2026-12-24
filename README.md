@@ -1,6 +1,8 @@
 # Capy 中文补丁 · Windows 简体中文
 
 > 汉化：**wusudewu**　·　非官方补丁，与 Scrapybara, Inc. 无关
+>
+> **来源说明**：本仓库基于 [wusudewu/capy-zh-patch](https://github.com/wusudewu/capy-zh-patch)（原作者 **wusudewu**）构建，由 `dcajusteno-ops` 跟进适配 Capy 0.13.2 / 0.13.3。原项目的作者署名与许可声明均保留，源码来源见上方原仓库链接。
 
 给 Capy 桌面版（Electron）加上简体中文界面。不改动 `app.asar`，不注入网络请求，随时可一键还原。
 
