@@ -20,8 +20,8 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 [Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false)
 
-$PatchVersion = '1.1.0'
-$SupportedAppVersions = @('0.10.0.0', '0.10.0', '0.9.2.0', '0.9.2')
+$PatchVersion = '1.2.1'
+$SupportedAppVersions = @('0.13.3.0', '0.13.3', '0.13.2.0', '0.13.2', '0.10.0.0', '0.10.0', '0.9.2.0', '0.9.2')
 $AssetName = 'capy-zh-cn.js'
 $MarkerStart = '<!-- capy-zh-patch:start -->'
 $MarkerEnd = '<!-- capy-zh-patch:end -->'
@@ -85,7 +85,7 @@ function Get-CapyProcesses {
 
 function Confirm-CapyRunning {
     param([string]$ExePath)
-    $processes = Get-CapyProcesses
+    $processes = @(Get-CapyProcesses)
     if ($processes.Count -eq 0) { return $true }
 
     if ($CloseRunningApp) {
@@ -101,7 +101,7 @@ function Confirm-CapyRunning {
         }
         $deadline = (Get-Date).AddSeconds(30)
         while ((Get-Date) -lt $deadline) {
-            if ((Get-CapyProcesses).Count -eq 0) { return $true }
+            if (@(Get-CapyProcesses).Count -eq 0) { return $true }
             Start-Sleep -Milliseconds 400
         }
     }
@@ -501,7 +501,7 @@ if ([string]::IsNullOrWhiteSpace($resolvedAppDir)) {
     try { $resolvedAppDir = Find-CapyDirectory } catch { $resolvedAppDir = '' }
 }
 if ([string]::IsNullOrWhiteSpace($resolvedAppDir)) {
-    Write-Warn '找不到 Capy 安装目录。请确认已安装 Capy 桌面版 0.9.2。'
+    Write-Warn '找不到 Capy 安装目录。请确认已安装 Capy 桌面版（支持 0.13.3）。'
     exit 1
 }
 $resolvedAppDir = [IO.Path]::GetFullPath($resolvedAppDir)

@@ -30,6 +30,9 @@ const html = `<!DOCTYPE html><html><head><title>Threads | Capy</title></head><bo
   <input id="inputValue" type="submit" value="Save" />
   <span id="t1">3 actions</span>
   <span id="t2">Show 12 more</span>
+  <span id="n1">Loading setup</span>
+  <span id="n2">Dock pools</span>
+  <button id="n3" aria-label="Download api-errors.log"></button>
   <span>Updated 2 hours ago</span>
 </header>
 <main>
@@ -104,6 +107,9 @@ setTimeout(() => {
   checks.push(['shadow dom translated', shadow.textContent === '新建会话'])
   checks.push(['template rule 1', window.document.getElementById('t1').textContent === '3 个操作'])
   checks.push(['template rule 2', window.document.getElementById('t2').textContent === '再显示 12 个'])
+  checks.push(['0.13.2 label', window.document.getElementById('n1').textContent === '正在加载环境配置'])
+  checks.push(['0.13.2 docks', window.document.getElementById('n2').textContent === 'Dock 池'])
+  checks.push(['download rule', window.document.getElementById('n3').getAttribute('aria-label') === '下载 api-errors.log'])
   checks.push(['input value attr', window.document.getElementById('inputValue').getAttribute('value') === '保存'])
   let failed = 0
   for (const [name, ok] of checks) {

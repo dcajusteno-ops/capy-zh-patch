@@ -20,7 +20,7 @@ set CHROME_PATH=C:\Program Files\Google\Chrome\Application\chrome.exe
 
 | 文件 | 覆盖内容 |
 | --- | --- |
-| `engine.test.js` | 29 条断言：导航与按钮翻译、占位符、aria-label、标题、计数与相对时间、代码块/输入框不被改写、`data-capy-zh-skip` 生效、输入框 value 翻译 |
+| `engine.test.js` | 32 条断言：导航与按钮翻译、占位符、aria-label、标题、计数与相对时间、代码块/输入框不被改写、`data-capy-zh-skip` 生效、输入框 value 翻译；含 0.13.2 新增文案与 `Download X` 动态规则 |
 | `structure.test.js` | 翻译过程**不改变 DOM 结构**（子节点数量与引用完全一致），这是 1.0.1 修复崩溃的核心保证 |
 | `adversarial.test.js` | 8 类异常输入：`$&`、字面占位符、超长文本、深层嵌套前缀、纯空白、空属性、`<script>` 内文本、`<pre><code>` |
 | `chunk.test.js` | 大页面分片扫描最终覆盖全部节点 |
