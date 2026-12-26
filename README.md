@@ -2,7 +2,7 @@
 
 > 汉化：**wusudewu**　·　非官方补丁，与 Scrapybara, Inc. 无关
 >
-> **来源说明**：本仓库基于 [wusudewu/capy-zh-patch](https://github.com/wusudewu/capy-zh-patch)（原作者 **wusudewu**）构建，由 `dcajusteno-ops` 跟进适配 Capy 0.13.2 / 0.13.3。原项目的作者署名与许可声明均保留，源码来源见上方原仓库链接。
+> **来源说明**：本仓库基于 [wusudewu/capy-zh-patch](https://github.com/wusudewu/capy-zh-patch)（原作者 **wusudewu**）构建，由 `dcajusteno-ops` 跟进适配 Capy 0.13.2 / 0.13.3 / 0.14.0。原项目的作者署名与许可声明均保留，源码来源见上方原仓库链接。
 
 给 Capy 桌面版（Electron）加上简体中文界面。不改动 `app.asar`，不注入网络请求，随时可一键还原。
 
@@ -17,7 +17,7 @@
 ## 安装要求
 
 - Windows x64
-- Capy 桌面版 **0.13.3**（同时兼容 0.13.2 / 0.10.0 / 0.9.2；其他版本会被拒绝安装，避免改错文件）
+- Capy 桌面版 **0.14.0**（同时兼容 0.13.3 / 0.13.2 / 0.10.0 / 0.9.2；其他版本会被拒绝安装，避免改错文件）
 
 ## 三步安装
 
@@ -50,7 +50,7 @@ Capy 桌面版的界面是打包在 `resources\renderer` 里的前端资源，�
 1. 把 `capy-zh-cn.js` 复制进 `resources\renderer`；
 2. 在 `_shell.html` 的 `</body>` 前插入一行 `<script src="/capy-zh-cn.js" defer></script>`（带 `capy-zh-patch` 标记，便于精确还原）。
 
-汉化脚本在页面加载后遍历 DOM，用 16,479 条词条把界面文案替换成中文，并用 MutationObserver 处理后续渲染出来的内容。它只匹配词表中已有的界面字符串，因此：
+汉化脚本在页面加载后遍历 DOM，用 16,707 条词条把界面文案替换成中文，并用 MutationObserver 处理后续渲染出来的内容。它只匹配词表中已有的界面字符串，因此：
 
 - 用户输入、消息正文、代码块、终端输出、文件内容都保持原文；
 - 品牌名、模型名、编程语言名、快捷键、命令、路径保持英文。
@@ -71,7 +71,7 @@ Capy 桌面版的界面是打包在 `resources\renderer` 里的前端资源，�
 
 ## 更新记录
 
-见 [CHANGELOG.md](CHANGELOG.md)。当前版本 **1.2.1**。
+见 [CHANGELOG.md](CHANGELOG.md)。当前版本 **1.3.0**。
 
 ## 文件清单
 
